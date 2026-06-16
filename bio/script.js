@@ -1,9 +1,34 @@
-// LOADING
-window.onload = () => {
+document.addEventListener("DOMContentLoaded", () => {
+
+  // LOADING
   setTimeout(() => {
-    document.getElementById("loading").style.display = "none";
-  }, 1500);
-};
+    const load = document.getElementById("loading");
+    if(load) load.style.display = "none";
+  }, 1200);
+
+  // CLOCK
+  setInterval(() => {
+    const time = document.getElementById("time");
+    if(time) time.innerText = new Date().toLocaleTimeString();
+  }, 1000);
+
+  // TYPING
+  const text = "Developer • Gamer • Cute Bio 💗";
+  let i = 0;
+
+  function typing(){
+    const el = document.getElementById("typing");
+    if(!el) return;
+
+    if(i < text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 70);
+    }
+  }
+  typing();
+
+});
 
 // COPY DISCORD
 function copyDiscord(){
@@ -12,9 +37,10 @@ function copyDiscord(){
 }
 
 // MUSIC
-const audio = document.getElementById("audio");
-
 function toggleMusic(){
+  const audio = document.getElementById("audio");
+  if(!audio) return;
+
   if(audio.paused){
     audio.play();
   }else{
@@ -23,38 +49,6 @@ function toggleMusic(){
 }
 
 function volume(v){
-  audio.volume = v;
+  const audio = document.getElementById("audio");
+  if(audio) audio.volume = v;
 }
-
-// CLOCK
-function updateTime(){
-  const now = new Date();
-  document.getElementById("time").innerText =
-    now.toLocaleTimeString();
-}
-setInterval(updateTime,1000);
-
-// TYPING EFFECT
-const text = "Developer • Gamer • Cute Bio 💗";
-let i = 0;
-
-function typing(){
-  if(i < text.length){
-    document.getElementById("typing").innerHTML += text.charAt(i);
-    i++;
-    setTimeout(typing,100);
-  }
-}
-typing();
-
-// PARTICLES
-particlesJS("particles-js",{
-  particles:{
-    number:{value:50},
-    color:{value:"#fff"},
-    shape:{type:"circle"},
-    opacity:{value:0.5},
-    size:{value:3},
-    move:{enable:true,speed:2}
-  }
-});
